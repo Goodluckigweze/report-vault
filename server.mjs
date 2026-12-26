@@ -375,8 +375,8 @@ function sharePageShell(title,body){
  .err{color:#a52a2a;font-weight:900}.note{background:#edf6ec;border-left:6px solid #0c5a36;border-radius:12px;padding:14px 16px}
  </style></head><body><main class="wrap"><div class="brand">REPORT <span>VAULT</span> · Shared document</div><section class="card"><div class="seal">SEALED<br>SHARE</div>${body}</section></main></body></html>`;
 }
-export function sharePasswordPage(error){
- return sharePageShell("Password needed",`<h1>This shared document is password protected.</h1><p class="meta">Only the sender and the person they gave the password to should open it. Enter the password to view, download or print the original.</p>${error?`<p class="err">${escHtml(error)}</p>`:""}<form method="post" action="unlock"><label><strong>Share password</strong><input type="password" name="password" autocomplete="current-password" required></label><div class="actions"><button class="btn" type="submit">Open shared document</button></div></form><p class="meta">No account needed. Wrong passwords are rate limited.</p>`);
+export function sharePasswordPage(error,token){
+ return sharePageShell("Password needed",`<h1>This shared document is password protected.</h1><p class="meta">Only the sender and the person they gave the password to should open it. Enter the password to view, download or print the original.</p>${error?`<p class="err">${escHtml(error)}</p>`:""}<form method="post" action="/share/${escHtml(token||"")}/unlock"><label><strong>Share password</strong><input type="password" name="password" autocomplete="current-password" required></label><div class="actions"><button class="btn" type="submit">Open shared document</button></div></form><p class="meta">No account needed. Wrong passwords are rate limited.</p>`);
 }
 export function shareViewPage(h,share,token){
  const e=publicEntry(h);
@@ -806,13 +806,13 @@ const server = http.createServer(async (req, res) => {
       const h=findEntry(share.entryId);
       if(!h) return send(res,404,sharePageShell("Document not found",`<h1>Document not found.</h1>`),"text/html; charset=utf-8");
       if(req.method==="POST"&&action==="unlock"){
-        if(sharePwLimited((req.socket.remoteAddress||"?")+":"+share.id)) return send(res,429,sharePasswordPage("Too many password tries. Wait five minutes."),"text/html; charset=utf-8");
+        if(sharePwLimited((req.socket.remoteAddress||"?")+":"+share.id)) return send(res,429,sharePasswordPage("Too many password tries. Wait five minutes.",token),"text/html; charset=utf-8");
         const chunks=[];let size=0;for await(const c of req){size+=c.length;if(size>8192)return json(res,413,{ok:false,error:"Too large."});chunks.push(c)}
         const body=Buffer.concat(chunks).toString("utf8");
         let password=""; try{password=JSON.parse(body).password||""}catch{password=new URLSearchParams(body).get("password")||""}
         if(!share.passwordHash){res.writeHead(303,{location:"/share/"+token});return res.end()}
         const a=Buffer.from(hashPin(password,share.passwordSalt),"hex"),b=Buffer.from(share.passwordHash,"hex");
-        if(a.length!==b.length||!crypto.timingSafeEqual(a,b)){entryActivity(req,"share_password_failed",h,"Share password failed","Wrong share password tried. No document title or content shown.");return send(res,401,sharePasswordPage("Wrong password. Check it with the sender."),"text/html; charset=utf-8");}
+        if(a.length!==b.length||!crypto.timingSafeEqual(a,b)){entryActivity(req,"share_password_failed",h,"Share password failed","Wrong share password tried. No document title or content shown.");return send(res,401,sharePasswordPage("Wrong password. Check it with the sender.",token),"text/html; charset=utf-8");}
         startShareSession(req,res,share);
         const cookie=res.getHeader("set-cookie");
         res.writeHead(303,{location:"/share/"+token,...(cookie?{"set-cookie":cookie}:{})});
@@ -820,7 +820,7 @@ const server = http.createServer(async (req, res) => {
       }
       if(req.method!=="GET") return json(res,405,{ok:false,error:"Method not allowed."});
       if(!shareAuthed(req,share)){
-        if(action==="view") return send(res,401,sharePasswordPage(),"text/html; charset=utf-8");
+        if(action==="view") return send(res,401,sharePasswordPage(null,token),"text/html; charset=utf-8");
         return json(res,401,{ok:false,error:"Share password required before download or print."});
       }
       if(action==="print"){entryActivity(req,"share_print",h,"Shared print view opened","Recipient opened sealed print view through share link.");return send(res,200,printHtml(h),"text/html; charset=utf-8");}
