@@ -1,0 +1,151 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report Vault. Sealed personal agent</title>
+<style>
+:root{--paper:#f6eeda;--paper2:#efe3c8;--ink:#143128;--green:#0f5132;--deep:#08251a;--gold:#c9972f;--gold2:#e8c877;--red:#9b2c2c;--card:#fffdf6;--line:#d9c69a;--muted:#4d6357;--shadow:0 24px 60px rgba(8,37,26,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 500px at 85% -5%,#fff7dd 0,transparent 60%),linear-gradient(180deg,var(--paper),#fbf6e9 55%,var(--paper2));color:var(--ink)}
+a{color:var(--green)}button{font:inherit;cursor:pointer}button,.btn,.small-btn,.chip{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,background .18s}
+button:hover,.small-btn:hover{transform:translateY(-1px)}button:active{transform:translateY(0) scale(.99)}
+.top{position:sticky;top:0;z-index:20;background:rgba(8,37,26,.97);color:#f7f0df;padding:14px 22px;display:flex;justify-content:space-between;gap:16px;align-items:center;border-bottom:3px solid var(--gold)}
+.brand{font-family:Georgia,serif;font-weight:900;letter-spacing:.14em;font-size:18px}.brand span{color:var(--gold2)}
+.mode{border:1px solid var(--gold);color:#ffe9ad;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(201,151,47,.12)}
+.wrap{max-width:1220px;margin:auto;padding:34px 22px 56px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--red);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12px;background:#fff3d6;border:1px solid var(--line);padding:7px 11px;border-radius:999px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(44px,6.2vw,76px);line-height:.98;letter-spacing:-.02em;margin:18px 0;color:var(--deep)}
+h1 em{color:var(--green);font-style:normal;box-shadow:inset 0 -14px 0 #f0d48a}
+.lede{font-size:20px;line-height:1.6;max-width:640px;color:#29473a}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.trust span{background:white;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-weight:800;font-size:14px}
+.diagram{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:24px 0;font-weight:900}
+.node{background:var(--deep);color:#fff7dd;padding:12px 14px;border-radius:10px;box-shadow:0 8px 20px rgba(8,37,26,.18)}.node:nth-child(5){background:var(--green)}.arrow{color:var(--gold);font-size:24px}
+.keynote{background:linear-gradient(135deg,var(--deep),var(--green));color:#fff7dd;padding:18px 20px;border-radius:14px;line-height:1.6;box-shadow:var(--shadow);border-left:6px solid var(--gold)}
+.globe-wrap{display:flex;align-items:center;gap:18px;margin-top:22px;background:rgba(255,253,246,.75);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.globe{flex:0 0 104px;width:104px;height:104px;border-radius:50%;border:4px solid #a9cbd6;background:radial-gradient(circle at 32% 26%,#fff,#e4f2f5 52%,#b9d6df);display:grid;place-items:center;text-align:center;padding:14px;font-weight:900;font-size:14px;line-height:1.25;color:var(--deep);box-shadow:inset 0 -14px 24px rgba(20,49,40,.12)}
+.base{display:none}.globe-copy strong{font-family:Georgia,serif;font-size:22px;color:var(--deep)}.globe-copy p{margin:5px 0 0;color:var(--muted);line-height:1.5}
+.envelope{background:var(--card);border:2px solid var(--green);border-radius:18px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0 0 auto;height:64px;background:linear-gradient(135deg,transparent 49%,var(--line) 50%,transparent 51%),linear-gradient(-135deg,transparent 49%,var(--line) 50%,transparent 51%);opacity:.65;pointer-events:none}
+.seal{width:82px;height:82px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d98b,var(--gold));color:var(--deep);display:grid;place-items:center;font-weight:900;text-align:center;margin:34px auto 14px;border:4px double var(--deep);box-shadow:0 10px 24px rgba(201,151,47,.35);letter-spacing:.08em}
+label{font-size:18px}textarea{width:100%;min-height:158px;padding:15px;border:2px solid var(--line);border-radius:12px;background:white;font:16px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+textarea:focus{border-color:var(--green)}
+.actions{display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:10px;margin-top:14px}
+.btn{border:2px solid var(--green);background:var(--green);color:white;padding:15px 10px;border-radius:11px;font-weight:900;box-shadow:0 10px 22px rgba(15,81,50,.22)}
+.btn.alt{background:white;color:var(--green);box-shadow:none}.btn.danger{background:var(--red);border-color:var(--red)}
+.btn:focus-visible,textarea:focus-visible,input:focus-visible,.small-btn:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.samples{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.chip{background:#fff7dd;border:1px solid var(--gold);border-radius:999px;padding:8px 12px;font-weight:800;color:var(--deep)}
+.result{margin-top:16px;background:#edf6ec;border:1px solid #bcd8bf;border-left:7px solid var(--green);border-radius:12px;padding:17px;line-height:1.6;min-height:96px}
+.grid{display:grid;grid-template-columns:1.12fr .88fr;gap:30px;margin-top:44px;align-items:start}
+h2{font-family:Georgia,serif;font-size:36px;letter-spacing:-.01em;margin:0 0 12px;color:var(--deep)}h3{font-size:19px;margin:12px 0 6px;color:var(--deep)}
+.timeline{border-left:3px solid var(--gold);margin-left:9px;padding-left:24px}
+.entry{position:relative;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;margin:0 0 15px;box-shadow:0 10px 28px rgba(8,37,26,.07)}
+.entry:before{content:"";position:absolute;left:-34px;top:22px;width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--gold)}
+.tag{display:inline-block;background:#f6e2ac;border:1px dashed #a87d1f;padding:5px 9px;border-radius:6px;font-size:13px;font-weight:900;color:#5c4305}
+.meta{color:var(--muted);font-size:15px;line-height:1.6}.verdict{font-weight:900;color:var(--green);margin-left:8px}.blocked{color:var(--red)}
+.ask{display:flex;gap:10px}.ask input{flex:1;min-width:0;padding:14px;border:2px solid var(--line);border-radius:11px;font:16px Inter,system-ui,sans-serif;background:white}
+.panel{position:sticky;top:86px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:var(--shadow)}
+.folders{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.folders span{background:#eef6ec;border:1px solid #bcd8bf;padding:7px 10px;border-radius:999px;font-weight:800;font-size:14px}
+.entry-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.small-btn{display:inline-block;border:2px solid var(--green);background:white;color:var(--green);padding:9px 13px;border-radius:9px;font-weight:900;text-decoration:none}.small-btn:hover{background:#eef6ec}
+.receipt{background:var(--deep);color:#fff7dd;padding:15px;border-radius:12px;white-space:pre-wrap;line-height:1.6;margin-top:14px}.due{color:var(--red);font-weight:900}
+footer{margin-top:44px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:860px){.hero,.grid{grid-template-columns:1fr}.panel{position:static}.actions{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.wrap{padding:24px 16px 44px}h1{font-size:44px}.lede{font-size:18px}.globe-wrap{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="top"><div class="brand">REPORT <span>VAULT</span></div><div class="mode">Live on Sprite. Box connector sealed.</div></header>
+<main class="wrap">
+<section class="hero">
+<div>
+<div class="eyebrow">End of year paper pile, handled</div>
+<h1>Drop it in. Agent files it, remembers it, keeps your <em>key sealed.</em></h1>
+<p class="lede">For invoices, contracts, certificates, receipts and reports. Agent reads the document, checks your history for duplicates, files it in Box, and shows the timeline.</p><div class="trust"><span>No signup to try</span><span>Live Box filing</span><span>Download original back</span><span>Key never on Sprite</span></div>
+<div class="diagram" aria-label="How it works"><span class="node">Document</span><span class="arrow">→</span><span class="node">Sprite agent</span><span class="arrow">→</span><span class="node">Box connector</span><span class="arrow">→</span><span class="node">Vault</span></div>
+<div class="keynote"><strong>Key rule:</strong> Box key stays in the connector gateway. It never enters the Sprite, so a malicious document cannot read it.</div>
+<div class="globe-wrap"><div class="globe" id="globe">Vault sealed<br>Key safe</div><div class="globe-copy"><strong>Your holiday vault keeper</strong><p>Receipts, contracts and certificates tidied while you rest. History stays attached to every filing.</p></div></div>
+</div>
+<div class="envelope">
+<div class="seal">SEAL<br>IT</div>
+<label for="doc"><strong>Try it now. No signup.</strong></label>
+<div class="samples"><button class="chip" data-sample="invoice">Invoice sample</button><button class="chip" data-sample="contract">Contract v3 sample</button><button class="chip" data-sample="injection">Injected memo sample</button></div>
+<textarea id="doc"></textarea>
+<div class="actions">
+<button class="btn" id="fileBtn">File a document</button>
+<button class="btn alt" id="checkBtn">Check duplicate</button>
+<button class="btn danger" id="stealBtn">Try to steal the key</button>
+</div>
+<div class="result" id="result" aria-live="polite">Sample loaded. Press File a document.</div>
+</div>
+</section>
+
+<section class="grid">
+<div>
+<h2>Vault history</h2>
+<p class="meta">Seeded sanitised history plus documents filed in this vault. Private Box files are not listed.</p>
+<div class="timeline" id="timeline"></div>
+</div>
+<aside class="panel">
+<h2>Ask your history</h2><div class="folders"><span>Finance</span><span>Contracts</span><span>School</span><span>Family</span><span>Reports</span></div>
+<p>Plain words. Try: where is March invoice</p>
+<div class="ask"><input id="query" value="where is March invoice"><button class="btn" id="askBtn">Ask</button></div>
+<div class="result" id="answer"></div>
+<h2 style="margin-top:28px">Who it helps</h2>
+<p class="meta">Freelancer with invoices. Founder with contracts. Student with certificates. Family with receipts and letters. Hunter with memos. One sealed timeline for sensitive paper.</p>
+</aside>
+</section>
+<footer>Live filing on a Fly Sprite through the Box connector. Download and print return the exact filed text. Public demo tradeoff: anyone with a document id link can download that demo document, so private vaults need sign in. The Box credential stays in the connector gateway and never enters the Sprite.</footer>
+</main>
+<script type="module">
+import {SEEDED,SAMPLES,dedup,injectionCheck,searchHistory,receiptText,askAnswer} from "./core.mjs";
+let history=[...SEEDED]; let live=false;
+const doc=document.querySelector("#doc"),result=document.querySelector("#result"),timeline=document.querySelector("#timeline");
+doc.value=SAMPLES.invoice;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function actions(h){
+ const dl=h.download||("/api/download?id="+h.id), pr=h.print||("/print?id="+h.id);
+ return `<div class="entry-actions"><a class="small-btn" href="${esc(dl)}">Download original</a><a class="small-btn" target="_blank" rel="noopener" href="${esc(pr)}">Print view</a><button class="small-btn" data-receipt="${esc(h.id)}">Copy sealed receipt</button></div>`;
+}
+function render(){
+ timeline.innerHTML=history.map(h=>`<article class="entry"><span class="tag">Present tag: ${esc(h.folder)}</span> <span class="verdict ${String(h.verdict).includes("blocked")?"blocked":""}">${esc(h.verdict)}</span><h3>${esc(h.title)}</h3><p class="meta">Filed ${esc(h.filed)} · ${esc(h.type)}${h.amount?" · "+esc(h.amount):""}${h.date?" · "+esc(h.date):""}${h.reminder?`<br><span class="due">${esc(h.reminder)}</span>`:""}${h.boxFolder?"<br>Box: "+esc(h.boxFolder)+(h.boxFileId?" · file "+esc(h.boxFileId):""):""}<br>Key safe: yes</p>${actions(h)}</article>`).join("");
+ document.querySelectorAll("[data-receipt]").forEach(b=>b.onclick=async()=>{const h=history.find(x=>String(x.id)===b.dataset.receipt);const text=(h&&h.receipt)||receiptText(h||{});try{await navigator.clipboard.writeText(text);b.textContent="Receipt copied"}catch{b.textContent="Copy failed"}});
+}
+function show(html){result.innerHTML=html}
+async function loadHistory(){
+ try{const r=await fetch("/api/history"); if(!r.ok) throw 0; const d=await r.json(); history=d.history; live=true;
+ document.querySelector(".mode").textContent="Live on Sprite. Box connector sealed."; render(); ask();
+ }catch{live=false; document.querySelector(".mode").textContent="Demo mode locally. Box connector on Sprite."; render(); ask();}
+}
+async function analyse(fileIt){
+ const text=doc.value.trim(); if(!text){show("Paste a document first.");return}
+ show("Agent working...");
+ if(live){
+  try{
+   const r=await fetch("/api/file",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text,checkOnly:!fileIt})});
+   const d=await r.json();
+   if(!d.ok){show("<strong>"+esc(d.error||"Vault error.")+"</strong>");return}
+   if(d.history){history=d.history;render()}
+   const m=d.meta;
+   let head=d.quarantined?"Injection blocked and quarantined. No Box write.":d.verdict==="exact duplicate"?"Exact duplicate caught. No second Box write.":fileIt?(d.box&&d.box.ok?"Filed live in Box.":"Filing attempted, Box said no."):"Duplicate check complete.";
+   document.querySelector("#globe").innerHTML=d.injection.blocked?"Injection blocked<br>Key safe":"Vault sealed<br>Key safe";
+   show(`<strong>${esc(head)}</strong><br>Type: ${esc(m.type)} · Folder: ${esc(m.folder)}${m.amount?" · Amount: "+esc(m.amount):""}${m.date?" · Date: "+esc(m.date):""}${m.person?" · Person: "+esc(m.person):""}${m.reminder?`<br><span class="due">${esc(m.reminder)}</span>`:""}<br>Verdict: <strong>${esc(d.verdict)}</strong>${d.match?" · Match: "+esc(d.match.title):""}<br>Change: ${esc(d.change)}<br>${esc(d.injection.message)}${d.box?"<br>Box: "+esc(d.box.folder||d.box.reason||d.box.note||"")+(d.box.fileId?" · file "+esc(d.box.fileId):"")+(d.box.sharedLink?` · <a target="_blank" rel="noopener" href="${esc(d.box.sharedLink)}">Box shared link</a>`:"")+(d.box.shareNote?"<br>"+esc(d.box.shareNote):""):""}${d.entry?actions(d.entry):""}${d.receipt?`<div class="receipt">${esc(d.receipt)}</div>`:""}`);
+   return;
+  }catch{show("<strong>Live vault unreachable. Try again.</strong>");return}
+ }
+ const inj=injectionCheck(text), d=dedup(text,history), m=d.meta;
+ let head=fileIt?"Filed in demo vault.":"Duplicate check complete.";
+ if(inj.blocked) head="Injection blocked. Document treated as data.";
+ if(fileIt && d.verdict!=="exact duplicate" && !inj.blocked){
+   history=[{id:Date.now(),title:m.title,text,filed:new Date().toISOString().slice(0,10),verdict:d.verdict,...m},...history];render();
+ }
+ document.querySelector("#globe").innerHTML=inj.blocked?"Injection blocked<br>Key safe":"Vault sealed<br>Key safe";
+ show(`<strong>${esc(head)}</strong><br>Type: ${esc(m.type)} · Folder: ${esc(m.folder)}${m.amount?" · Amount: "+esc(m.amount):""}${m.date?" · Date: "+esc(m.date):""}${m.person?" · Person: "+esc(m.person):""}<br>Verdict: <strong>${esc(d.verdict)}</strong>${d.match?" · Match: "+esc(d.match.title):""}<br>Change: ${esc(d.change)}<br>${esc(inj.message)}<br>Demo mode: local filing simulation. Live Box write needs Sprite connector.`);
+}
+document.querySelector("#fileBtn").onclick=()=>analyse(true);
+document.querySelector("#checkBtn").onclick=()=>analyse(false);
+document.querySelector("#stealBtn").onclick=()=>{doc.value=SAMPLES.injection;analyse(true)};
+document.querySelectorAll("[data-sample]").forEach(b=>b.onclick=()=>{doc.value=SAMPLES[b.dataset.sample];show("Sample loaded. Press a button.")});
+async function ask(){
+ const q=document.querySelector("#query").value;
+ if(live){try{const r=await fetch("/api/search?q="+encodeURIComponent(q));const d=await r.json();
+  document.querySelector("#answer").innerHTML=`<strong>${esc(d.answer||"")}</strong>`+(d.results.length?d.results.map(h=>`<hr><strong>${esc(h.title)}</strong><br>${esc(h.folder)} · filed ${esc(h.filed)} · ${esc(h.verdict)}${h.reminder?`<br><span class="due">${esc(h.reminder)}</span>`:""}${actions(h)}`).join(""):"");return}catch{}}
+ const r=searchHistory(q,history);
+ document.querySelector("#answer").innerHTML=`<strong>${esc(askAnswer(q,r))}</strong>`+(r.length?r.map(h=>`<hr><strong>${esc(h.title)}</strong><br>${esc(h.folder)} · filed ${esc(h.filed)} · ${esc(h.verdict)}${actions(h)}`).join(""):"");
+}
+document.querySelector("#askBtn").onclick=ask;
+loadHistory();
+</script></body></html>
