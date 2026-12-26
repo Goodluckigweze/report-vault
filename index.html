@@ -1,63 +1,198 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Report Vault. Sealed personal agent</title>
 <style>
-:root{--paper:#f6eeda;--paper2:#efe3c8;--ink:#143128;--green:#0f5132;--deep:#08251a;--gold:#c9972f;--gold2:#e8c877;--red:#9b2c2c;--card:#fffdf6;--line:#d9c69a;--muted:#4d6357;--shadow:0 24px 60px rgba(8,37,26,.18)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 500px at 85% -5%,#fff7dd 0,transparent 60%),linear-gradient(180deg,var(--paper),#fbf6e9 55%,var(--paper2));color:var(--ink)}
-a{color:var(--green)}button{font:inherit;cursor:pointer}button,.btn,.small-btn,.chip{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,background .18s}
-button:hover,.small-btn:hover{transform:translateY(-1px)}button:active{transform:translateY(0) scale(.99)}
-.top{position:sticky;top:0;z-index:20;background:rgba(8,37,26,.97);color:#f7f0df;padding:14px 22px;display:flex;justify-content:space-between;gap:16px;align-items:center;border-bottom:3px solid var(--gold)}
-.brand{font-family:Georgia,serif;font-weight:900;letter-spacing:.14em;font-size:18px}.brand span{color:var(--gold2)}
-.mode{border:1px solid var(--gold);color:#ffe9ad;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(201,151,47,.12)}
-.wrap{max-width:1220px;margin:auto;padding:34px 22px 56px}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--red);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12px;background:#fff3d6;border:1px solid var(--line);padding:7px 11px;border-radius:999px}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(44px,6.2vw,76px);line-height:.98;letter-spacing:-.02em;margin:18px 0;color:var(--deep)}
-h1 em{color:var(--green);font-style:normal;box-shadow:inset 0 -14px 0 #f0d48a}
-.lede{font-size:20px;line-height:1.6;max-width:640px;color:#29473a}
-.trust{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.trust span{background:white;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-weight:800;font-size:14px}
-.diagram{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:24px 0;font-weight:900}
-.node{background:var(--deep);color:#fff7dd;padding:12px 14px;border-radius:10px;box-shadow:0 8px 20px rgba(8,37,26,.18)}.node:nth-child(5){background:var(--green)}.arrow{color:var(--gold);font-size:24px}
-.keynote{background:linear-gradient(135deg,var(--deep),var(--green));color:#fff7dd;padding:18px 20px;border-radius:14px;line-height:1.6;box-shadow:var(--shadow);border-left:6px solid var(--gold)}
-.globe-wrap{display:flex;align-items:center;gap:18px;margin-top:22px;background:rgba(255,253,246,.75);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
-.globe{flex:0 0 104px;width:104px;height:104px;border-radius:50%;border:4px solid #a9cbd6;background:radial-gradient(circle at 32% 26%,#fff,#e4f2f5 52%,#b9d6df);display:grid;place-items:center;text-align:center;padding:14px;font-weight:900;font-size:14px;line-height:1.25;color:var(--deep);box-shadow:inset 0 -14px 24px rgba(20,49,40,.12)}
-.base{display:none}.globe-copy strong{font-family:Georgia,serif;font-size:22px;color:var(--deep)}.globe-copy p{margin:5px 0 0;color:var(--muted);line-height:1.5}
-.envelope{background:var(--card);border:2px solid var(--green);border-radius:18px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.envelope:before{content:"";position:absolute;inset:0 0 auto;height:64px;background:linear-gradient(135deg,transparent 49%,var(--line) 50%,transparent 51%),linear-gradient(-135deg,transparent 49%,var(--line) 50%,transparent 51%);opacity:.65;pointer-events:none}
-.seal{width:82px;height:82px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d98b,var(--gold));color:var(--deep);display:grid;place-items:center;font-weight:900;text-align:center;margin:34px auto 14px;border:4px double var(--deep);box-shadow:0 10px 24px rgba(201,151,47,.35);letter-spacing:.08em}
-label{font-size:18px}textarea{width:100%;min-height:158px;padding:15px;border:2px solid var(--line);border-radius:12px;background:white;font:16px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
-textarea:focus{border-color:var(--green)}
-.actions{display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:10px;margin-top:14px}
-.btn{border:2px solid var(--green);background:var(--green);color:white;padding:15px 10px;border-radius:11px;font-weight:900;box-shadow:0 10px 22px rgba(15,81,50,.22)}
-.btn.alt{background:white;color:var(--green);box-shadow:none}.btn.danger{background:var(--red);border-color:var(--red)}
+:root{--bg:#f7f2e7;--ink:#101b2c;--green:#12365e;--deep:#071426;--gold:#c9972f;--gold2:#f2d492;--red:#a52a2a;--card:#fffdf6;--line:#ddd3bd;--muted:#5b6472;--holiday:#0c5a36;--shadow:0 18px 44px rgba(7,20,38,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#efe7d5,var(--bg) 420px,#fffdf6);color:var(--ink);font-size:17px;line-height:1.55}
+a{color:var(--green)}button{font:inherit;cursor:pointer;min-height:52px}button,.btn,.small-btn,.chip{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,background .18s}
+button:hover,.small-btn:hover{transform:translateY(-1px)}
+.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;border-bottom:4px solid var(--gold)}
+.brand{font-family:Georgia,serif;font-weight:900;letter-spacing:.1em;font-size:18px}.brand span{color:var(--gold2)}
+.mode{border:1px solid var(--gold);color:#ffe9ad;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:700}
+.wrap{max-width:1240px;margin:auto;padding:28px 18px 56px}
+.hero,.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+.eyebrow{display:inline-block;color:var(--red);font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:13px;background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:999px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,11vw,76px);line-height:1.02;letter-spacing:-.02em;margin:18px 0;color:var(--deep);overflow-wrap:break-word}
+h1 em{color:var(--green);font-style:normal;box-shadow:inset 0 -12px 0 var(--gold2)}
+.lede{font-size:19px;line-height:1.65;max-width:680px;color:#334155}
+.trust{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.trust span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-weight:800;font-size:15px}
+.diagram{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:22px 0;font-weight:900;max-width:520px}
+.node{background:var(--deep);color:#fff;padding:14px 16px;border-radius:12px;text-align:center;display:grid;place-items:center;min-height:58px}.arrow{color:var(--gold);font-size:24px;text-align:center;transform:rotate(90deg);line-height:1}
+.keynote{background:var(--deep);color:#fff;padding:18px 20px;border-radius:16px;line-height:1.65;box-shadow:var(--shadow);border-left:6px solid var(--gold)}
+.globe-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.globe{flex:0 0 92px;width:92px;height:92px;border-radius:50%;border:4px solid #a9cbd6;background:radial-gradient(circle at 32% 26%,#fff,#e4f2f5 55%,#b9d6df);display:grid;place-items:center;text-align:center;padding:12px;font-weight:900;font-size:14px;line-height:1.25;color:var(--deep)}
+.globe-copy{flex:1 1 220px;min-width:0}.globe-copy strong{font-family:Georgia,serif;font-size:23px;color:var(--holiday)}.globe-copy p{margin:5px 0 0;color:var(--muted)}
+.envelope{background:var(--card);border:2px solid var(--green);border-radius:20px;padding:22px;box-shadow:var(--shadow);min-width:0}
+.seal{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d98b,var(--gold));color:var(--deep);display:grid;place-items:center;font-weight:900;text-align:center;margin:4px auto 16px;border:4px double var(--deep);letter-spacing:.08em}
+label{font-size:18px}textarea{width:100%;min-height:170px;padding:16px;border:2px solid var(--line);border-radius:14px;background:#fff;font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.actions{display:grid;grid-template-columns:1fr;gap:11px;margin-top:14px}
+.btn{border:2px solid var(--green);background:var(--green);color:#fff;padding:15px 14px;border-radius:13px;font-weight:900;font-size:17px;box-shadow:0 10px 22px rgba(18,54,94,.22);width:100%}
+.btn.alt{background:#fff;color:var(--green);box-shadow:none}.btn.danger{background:var(--red);border-color:var(--red)}
 .btn:focus-visible,textarea:focus-visible,input:focus-visible,.small-btn:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.samples{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.chip{background:#fff7dd;border:1px solid var(--gold);border-radius:999px;padding:8px 12px;font-weight:800;color:var(--deep)}
-.result{margin-top:16px;background:#edf6ec;border:1px solid #bcd8bf;border-left:7px solid var(--green);border-radius:12px;padding:17px;line-height:1.6;min-height:96px}
-.grid{display:grid;grid-template-columns:1.12fr .88fr;gap:30px;margin-top:44px;align-items:start}
-h2{font-family:Georgia,serif;font-size:36px;letter-spacing:-.01em;margin:0 0 12px;color:var(--deep)}h3{font-size:19px;margin:12px 0 6px;color:var(--deep)}
-.timeline{border-left:3px solid var(--gold);margin-left:9px;padding-left:24px}
-.entry{position:relative;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;margin:0 0 15px;box-shadow:0 10px 28px rgba(8,37,26,.07)}
-.entry:before{content:"";position:absolute;left:-34px;top:22px;width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--gold)}
-.tag{display:inline-block;background:#f6e2ac;border:1px dashed #a87d1f;padding:5px 9px;border-radius:6px;font-size:13px;font-weight:900;color:#5c4305}
-.meta{color:var(--muted);font-size:15px;line-height:1.6}.verdict{font-weight:900;color:var(--green);margin-left:8px}.blocked{color:var(--red)}
-.ask{display:flex;gap:10px}.ask input{flex:1;min-width:0;padding:14px;border:2px solid var(--line);border-radius:11px;font:16px Inter,system-ui,sans-serif;background:white}
-.panel{position:sticky;top:86px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:var(--shadow)}
-.folders{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.folders span{background:#eef6ec;border:1px solid #bcd8bf;padding:7px 10px;border-radius:999px;font-weight:800;font-size:14px}
-.entry-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.small-btn{display:inline-block;border:2px solid var(--green);background:white;color:var(--green);padding:9px 13px;border-radius:9px;font-weight:900;text-decoration:none}.small-btn:hover{background:#eef6ec}
-.receipt{background:var(--deep);color:#fff7dd;padding:15px;border-radius:12px;white-space:pre-wrap;line-height:1.6;margin-top:14px}.due{color:var(--red);font-weight:900}
+.samples{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}.chip{background:#fff8e6;border:1px solid var(--gold);border-radius:999px;padding:10px 14px;font-weight:800;color:var(--deep);min-height:48px}
+.result{margin-top:16px;background:#edf6ec;border:1px solid #bcd8bf;border-left:7px solid var(--green);border-radius:14px;padding:18px;line-height:1.65;min-height:96px;overflow-wrap:anywhere}
+.grid{margin-top:44px}
+h2{font-family:Georgia,serif;font-size:clamp(30px,7vw,38px);line-height:1.15;margin:0 0 12px;color:var(--deep)}h3{font-size:21px;line-height:1.3;margin:12px 0 6px;color:var(--deep);overflow-wrap:break-word}
+.timeline{display:grid;gap:16px}
+.entry{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:20px;box-shadow:0 10px 28px rgba(7,20,38,.08);min-width:0;overflow-wrap:anywhere}
+.tag{display:inline-block;background:#f6e2ac;border:1px dashed #a87d1f;padding:6px 10px;border-radius:7px;font-size:14px;font-weight:900;color:#5c4305}
+.meta{color:var(--muted);font-size:16px;line-height:1.65}.verdict{font-weight:900;color:var(--green);margin-left:8px}.blocked{color:var(--red)}
+.ask{display:grid;grid-template-columns:1fr;gap:11px}.ask input{width:100%;min-height:54px;padding:14px;border:2px solid var(--line);border-radius:12px;font:17px Inter,system-ui,sans-serif;background:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);min-width:0}
+.folders{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.folders span{background:#eef6ec;border:1px solid #bcd8bf;padding:8px 11px;border-radius:999px;font-weight:800;font-size:15px}
+.entry-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+.small-btn{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--green);background:#fff;color:var(--green);padding:12px 14px;border-radius:11px;font-weight:900;text-decoration:none;text-align:center}
+.receipt{background:var(--deep);color:#fff;padding:16px;border-radius:13px;white-space:pre-wrap;line-height:1.65;margin-top:14px;overflow-wrap:anywhere}.due{color:var(--red);font-weight:900}
 footer{margin-top:44px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);padding-top:20px}
-@media(max-width:860px){.hero,.grid{grid-template-columns:1fr}.panel{position:static}.actions{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.wrap{padding:24px 16px 44px}h1{font-size:44px}.lede{font-size:18px}.globe-wrap{align-items:flex-start}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.upload{margin-top:16px;border:2px dashed var(--gold);border-radius:14px;padding:16px;background:#fffaf0}.upload input[type=file]{width:100%;margin:10px 0;min-height:48px;font-size:16px}.upload input[type=checkbox]{width:26px;height:26px;vertical-align:middle;margin-right:10px;accent-color:var(--green)}
+.next-action{margin-top:14px;background:#fff;border:2px solid var(--gold);border-radius:13px;padding:16px}
+.recap{background:var(--deep);color:#fff;border-radius:17px;padding:21px;margin-top:18px;overflow-wrap:anywhere}.recap h2{color:#fff}
+.compare{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}.compare div{border-radius:13px;padding:16px;line-height:1.6}.bad{background:#fdecec;border:1px solid #e5aaaa}.good{background:#e9f6ea;border:1px solid #a9d3ae}
+@keyframes stamp{0%{transform:scale(1.5) rotate(-8deg);opacity:.4}60%{transform:scale(.94) rotate(2deg)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px) rotate(-2deg)}75%{transform:translateX(4px) rotate(2deg)}}
+@keyframes receiptIn{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+.sealing .seal{animation:stamp .7s cubic-bezier(.22,1,.36,1)}.sealing .globe{animation:shake .6s ease}.sealing .receipt{animation:receiptIn .6s ease}
+@media(min-width:821px){
+ .wrap{padding:38px 24px 60px}
+ .diagram{flex-direction:row;align-items:center;max-width:none}.arrow{transform:none}.node{flex:1}
+ .actions{grid-template-columns:1.15fr 1fr 1.15fr}
+ .ask{grid-template-columns:minmax(0,1fr) auto auto}.ask .btn{width:auto;padding-left:20px;padding-right:20px}
+ .entry-actions{grid-template-columns:repeat(3,1fr)}
+ .compare{grid-template-columns:1fr 1fr}
+}
+@media(min-width:1024px){
+ .hero{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:38px}
+ .grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:34px}
+ .panel{position:sticky;top:92px}
+}
+
+/* premium scroll pass */
+body{background:linear-gradient(180deg,#071426 0,#0b2340 340px,#e9e2d0 720px,#f7f2e7 58%,#fffdf6)}
+.wrap{padding-top:34px}
+.hero>div:first-child{color:#fff}.hero .lede{color:#dbe4f0}.hero h1{color:#fff}.hero h1 em{color:#ffe9ad;box-shadow:inset 0 -12px 0 rgba(201,151,47,.55)}
+.eyebrow{background:rgba(255,255,255,.12);color:#ffe9ad;border-color:rgba(255,255,255,.35)}
+.trust span{background:rgba(255,255,255,.94);color:var(--deep)}
+.envelope{border:none;border-radius:26px;padding:26px;box-shadow:0 30px 70px rgba(0,0,0,.28)}
+.seal{background:radial-gradient(circle at 32% 28%,#fff3c4,#e5b84f 45%,#a87d1f);box-shadow:0 14px 30px rgba(168,125,31,.35)}
+section{scroll-margin-top:96px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.entry,.panel,.globe-wrap{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+.entry:hover,.panel:hover{transform:translateY(-3px);box-shadow:0 22px 48px rgba(6,35,26,.13)}
+.entry{border-radius:20px;padding:22px}
+.tag{border-radius:999px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.tags span{background:#eef6ec;border:1px solid #bcd8bf;color:var(--deep);border-radius:999px;padding:5px 10px;font-size:14px;font-weight:800}
+.diff{background:#fff8e6;border:1px solid var(--gold);border-radius:13px;padding:14px;margin-top:12px;line-height:1.6}
+.meter{height:14px;background:#e7dfcc;border-radius:999px;overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:999px;transition:width .6s ease}
+.demo-pin{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:linear-gradient(135deg,var(--deep),#12365e);color:#fff;border:2px solid var(--gold);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 16px 36px rgba(7,20,38,.24)}
+.pin-seal{flex:0 0 76px;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff3c4,#e5b84f 48%,#a87d1f);color:var(--deep);display:grid;place-items:center;text-align:center;font-weight:900;font-size:12px;line-height:1.15;border:3px double var(--deep);letter-spacing:.06em}
+.pin-copy{flex:1 1 220px;min-width:0}.pin-copy .pin-label{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#ffe9ad}
+.pin-copy strong{display:block;font-size:34px;line-height:1.1;color:#fff;letter-spacing:.22em}
+.pin-copy p{margin:4px 0 0;color:#dbe4f0;font-size:15px;line-height:1.5}
+.demo-pin .small-btn{flex:1 1 180px;background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.filters{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}.filters select{min-height:52px;padding:12px;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff;width:100%}
+.mobile-bar{display:none}
+@media(max-width:820px){
+ body{padding-bottom:86px}.wrap{padding:22px 16px 44px}
+ h1{font-size:clamp(40px,12vw,54px)}
+ .mobile-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:rgba(7,20,38,.96);padding:9px;border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.3)}
+ .mobile-bar a{color:#fff;text-decoration:none;text-align:center;font-weight:900;padding:13px 6px;border-radius:12px;background:rgba(255,255,255,.1)}
+ .mobile-bar a:first-child{background:var(--gold);color:var(--deep)}
+}
+@media(min-width:821px){.filters{grid-template-columns:repeat(4,1fr)}}
+.vault-create{background:linear-gradient(135deg,#fff8e6,#fff);border:2px solid var(--gold);border-radius:16px;padding:16px;margin:14px 0}
+.recovery{background:linear-gradient(135deg,#071426,#12365e);color:#fff;border:2px solid var(--gold);border-radius:18px;padding:18px;margin:14px 0;line-height:1.65}
+.recovery h3{color:#fff}.recovery .meta{color:#dbe4f0}.recovery input{width:100%}
+.recovery-code{font:900 clamp(22px,7vw,34px) ui-monospace,Menlo,monospace;letter-spacing:.08em;background:#fff;color:var(--deep);border:2px dashed var(--gold);border-radius:14px;padding:16px;text-align:center;overflow-wrap:anywhere;margin:12px 0}
+.get-back{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;line-height:1.65}.get-back ol{padding-left:22px}.get-back li{margin:7px 0}
+.fix-fields{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.fix-fields .ask{margin-top:10px}
+.recycle{background:#fff8e6;border:1px solid var(--gold);border-radius:14px;padding:14px;margin:12px 0;line-height:1.65}
+.recycle li{margin:4px 0}
+.current-vault{font-weight:900;color:var(--green)}
+.activity{margin-top:44px;background:linear-gradient(135deg,#071426,#12365e);color:#fff;border-radius:26px;padding:26px;box-shadow:var(--shadow)}
+.activity h2{color:#fff}.activity .meta{color:#dbe4f0}.activity select{min-height:52px;padding:12px;border:2px solid var(--gold);border-radius:12px;font:inherit;background:#fff;color:var(--ink);width:100%}
+.activity-tools{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+.activity-list{display:grid;gap:12px}
+.activity-item{background:rgba(255,255,255,.96);color:var(--ink);border-left:6px solid var(--gold);border-radius:16px;padding:16px 18px;overflow-wrap:anywhere}
+.activity-item strong{color:var(--deep)}.activity-time{color:var(--muted);font-size:15px}.activity-scope{display:inline-block;background:#eef6ec;border:1px solid #bcd8bf;border-radius:999px;padding:3px 9px;font-size:13px;font-weight:900;color:var(--deep);margin-left:8px}
+@media(min-width:821px){.activity-tools{grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:center}.activity-list{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* calm premium header hero */
+.top{flex-wrap:nowrap;padding:12px 18px;gap:14px}
+.brand{white-space:nowrap;font-size:17px}
+.mode{white-space:nowrap;font-size:13px;padding:7px 11px}
+.hero{gap:26px}
+h1{font-size:clamp(44px,5.2vw,64px);line-height:1.06;margin:16px 0 14px;max-width:680px}
+.lede{font-size:18px;line-height:1.6;margin:0}
+.trust{gap:8px;margin:18px 0 4px}
+.trust span{padding:8px 12px;font-size:14px}
+.diagram{flex-direction:row;align-items:center;gap:7px;margin:18px 0;max-width:560px}
+.diagram .node{flex:1;min-height:44px;padding:10px 6px;font-size:14px;border-radius:10px}
+.diagram .arrow{transform:none;font-size:16px;flex:0 0 auto}
+.keynote{padding:16px 18px;border-radius:14px}
+.globe-wrap{margin-top:16px;padding:14px 16px;gap:14px}
+.globe{flex-basis:72px;width:72px;height:72px;font-size:12px;padding:9px}
+.envelope{padding:24px}
+.envelope .seal{width:68px;height:68px;margin:0 auto 14px;font-size:14px}
+.envelope>label{display:block;text-align:left}
+@media(max-width:820px){
+ body{padding-bottom:112px}
+ .wrap{padding:20px 16px 112px}
+ .top{padding:11px 14px}
+ .brand{font-size:15px;letter-spacing:.07em}.brand-sub{display:none}
+ .mode{font-size:12px;padding:6px 9px}
+ .eyebrow{font-size:11px;padding:7px 10px;letter-spacing:.1em}
+ h1{font-size:clamp(34px,9.5vw,40px);line-height:1.1;margin:14px 0 12px}
+ .lede{font-size:16.5px;line-height:1.58}
+ .trust{margin:16px 0 2px}
+ .trust span{font-size:13.5px;padding:7px 11px}
+ .diagram{margin:16px 0}
+ .diagram .node{min-height:42px;font-size:13px;padding:9px 4px}
+ .keynote{font-size:15.5px;line-height:1.55}
+ .globe-copy strong{font-size:20px}
+ .envelope{padding:20px;border-radius:22px}
+ .hero{gap:22px}
+}
+@media(prefers-reduced-motion:reduce){.sealing .seal,.sealing .globe,.sealing .receipt{animation:none!important}*{transition:none!important;scroll-behavior:auto!important}}
+
+/* hero breathing room, premium calm */
+html{scroll-padding-top:92px;scroll-padding-bottom:124px}
+.wrap{padding-top:52px}
+.hero{gap:44px;padding:18px 0 10px}
+.hero .eyebrow{margin-bottom:6px}
+.hero h1{font-size:clamp(40px,4.6vw,58px);line-height:1.12;letter-spacing:-.015em;margin:22px 0 20px;max-width:620px}
+.hero .lede{font-size:18px;line-height:1.7;max-width:560px;margin:0}
+.trust{gap:10px;margin:26px 0 0}
+.trust span{padding:9px 14px}
+.diagram{margin:30px 0 0}
+.keynote{margin-top:24px;padding:18px 20px;line-height:1.65}
+.globe-wrap{margin-top:24px}
+.envelope{scroll-margin-top:92px;scroll-margin-bottom:124px}
+.samples{scroll-margin-bottom:124px;gap:10px;margin:16px 0 18px}
+@media(max-width:820px){
+ body{padding-bottom:124px}
+ .wrap{padding:34px 18px 124px}
+ .hero{gap:34px;padding:14px 0 6px}
+ .hero h1{font-size:clamp(32px,8.8vw,37px);line-height:1.14;margin:20px 0 18px;max-width:340px}
+ .hero .lede{font-size:16.5px;line-height:1.65;max-width:330px}
+ .trust{gap:9px;margin:24px 0 0}
+ .diagram{margin:28px 0 0}
+ .keynote{margin-top:22px}
+ .globe-wrap{margin-top:22px}
+ .samples{margin:16px 0 18px}
+}
 </style></head><body>
-<header class="top"><div class="brand">REPORT <span>VAULT</span></div><div class="mode">Live on Sprite. Box connector sealed.</div></header>
+<header class="top"><div class="brand">REPORT <span>VAULT</span><span class="brand-sub"> · Goodluck vault</span></div><div class="mode">Live · Box sealed</div></header>
 <main class="wrap">
-<section class="hero">
+<section class="hero" id="file">
 <div>
 <div class="eyebrow">End of year paper pile, handled</div>
 <h1>Drop it in. Agent files it, remembers it, keeps your <em>key sealed.</em></h1>
-<p class="lede">For invoices, contracts, certificates, receipts and reports. Agent reads the document, checks your history for duplicates, files it in Box, and shows the timeline.</p><div class="trust"><span>No signup to try</span><span>Live Box filing</span><span>Download original back</span><span>Key never on Sprite</span></div>
-<div class="diagram" aria-label="How it works"><span class="node">Document</span><span class="arrow">→</span><span class="node">Sprite agent</span><span class="arrow">→</span><span class="node">Box connector</span><span class="arrow">→</span><span class="node">Vault</span></div>
+<p class="lede">Invoices to receipts: agent reads, checks duplicates, files in Box, remembers.</p><div class="trust"><span>No signup to try</span><span>OCR scanned docs</span><span>Your own PIN vault</span><span>Key never on Sprite</span></div>
+<div class="diagram" aria-label="How it works"><span class="node">Document</span><span class="arrow">→</span><span class="node">Agent</span><span class="arrow">→</span><span class="node">Box</span><span class="arrow">→</span><span class="node">Vault</span></div>
 <div class="keynote"><strong>Key rule:</strong> Box key stays in the connector gateway. It never enters the Sprite, so a malicious document cannot read it.</div>
-<div class="globe-wrap"><div class="globe" id="globe">Vault sealed<br>Key safe</div><div class="globe-copy"><strong>Your holiday vault keeper</strong><p>Receipts, contracts and certificates tidied while you rest. History stays attached to every filing.</p></div></div>
+<div class="globe-wrap"><div class="globe" id="globe">Vault sealed<br>Key safe</div><div class="globe-copy"><strong>Goodluck holiday vault keeper</strong><p>Receipts, contracts and certificates tidied while you rest. History stays attached to every filing.</p></div></div>
 </div>
 <div class="envelope">
 <div class="seal">SEAL<br>IT</div>
@@ -69,60 +204,139 @@ footer{margin-top:44px;color:var(--muted);line-height:1.7;border-top:1px solid v
 <button class="btn alt" id="checkBtn">Check duplicate</button>
 <button class="btn danger" id="stealBtn">Try to steal the key</button>
 </div>
+<div class="upload"><strong>Upload exact original</strong><br><span class="meta">PDF, PNG, JPG or TXT up to 5 MB. Exact bytes stored, download returns same file. Scanned image and PDF read with OCR on the Sprite. Exact original still stored.</span><input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.txt"><button class="btn" id="uploadBtn" style="width:100%">Upload and seal original</button></div>
+<div class="upload"><strong>Private vault</strong><br><span class="meta" id="pinStatus">Public demo entries stay open for judges. Private entries need your PIN session to view, download or print.</span>
+<div class="demo-pin"><div class="pin-seal">DEFAULT<br>DEMO PIN</div><div class="pin-copy"><span class="pin-label">Default demo PIN, shared for judges</span><strong>2026</strong><p>Anyone can unlock with this default PIN, then create their own vault below and change it below to their own PIN and make the vault theirs. Demo stays 2026 for judges, your vault PIN is yours alone.</p></div><button class="small-btn" id="demoPinBtn" type="button">Tap to unlock demo</button></div>
+<div id="storageBox"><strong>Storage</strong><div class="meter"><i id="storageBar" style="width:0%"></i></div><p class="meta" id="storageText">Loading storage...</p></div>
+<label style="display:block;margin:10px 0"><input type="checkbox" id="privateToggle"> File next document as private</label>
+<p class="current-vault" id="currentVault">No vault unlocked. Public demo open.</p>
+<div class="vault-create"><strong>Create your own vault</strong><br><span class="meta">Your name, your PIN, your 25 MB storage. Private entries, shares and deletes stay inside your vault. Nobody else can see, download, delete or share them.</span>
+<div class="ask" style="margin-top:10px"><input id="vaultNameInput" autocomplete="username" placeholder="Vault name, for example Ada vault"><input id="vaultEmailInput" autocomplete="email" type="email" placeholder="Email optional, owner contact only"><input id="vaultPinInput" inputmode="numeric" autocomplete="new-password" type="password" placeholder="Your PIN, 4 to 8 digits"><button class="btn" id="createVaultBtn">Create my vault</button></div>
+<p class="meta">Recovery code is primary: shown once after create, stored hashed. Email is optional and stored for owner contact only. No email recovery link is sent from this demo because no mail sender is connected, we will not pretend one was sent.</p>
+<div id="recoveryCodeBox"></div></div>
+<div class="get-back"><h3>How to get your files back</h3><ol>
+<li>Private uploads and filings are tied to your vault, not this browser. Tick File next document as private before sealing.</li>
+<li>On any browser, enter your vault name and PIN under Unlock. Your own files, history, storage and activity appear. Other vaults stay hidden.</li>
+<li>Forgot PIN: enter vault name, recovery code and a new PIN below. Old PIN and old recovery code stop, a new code is shown once.</li>
+<li>Share recipient sees one shared file only, never your vault. Password share needs link plus password.</li>
+</ol></div>
+<div class="recovery"><h3>Forgot PIN? Recover with code</h3><p class="meta">Vault name plus recovery code sets a new PIN. Wrong details get one generic error, tries are rate limited.</p>
+<div class="ask"><input id="recoverNameInput" autocomplete="username" placeholder="Vault name"><input id="recoverCodeInput" autocomplete="one-time-code" placeholder="Recovery code RV-XXXX-XXXX-XXXX"><input id="recoverPinInput" inputmode="numeric" autocomplete="new-password" type="password" placeholder="New PIN, 4 to 8 digits"><button class="btn" id="recoverBtn">Reset PIN and unlock</button></div>
+<button class="btn alt" id="newRecoveryBtn" style="width:100%;margin-top:10px">Create new recovery code for unlocked vault</button></div>
+<div class="ask"><input id="unlockNameInput" autocomplete="username" placeholder="Vault name to unlock, blank means demo"><input id="pinInput" inputmode="numeric" autocomplete="current-password" type="password" placeholder="4 to 8 digit PIN"><button class="btn alt" id="pinBtn">Unlock</button><button class="btn alt" id="logoutBtn">Lock</button></div>
+<div class="recycle" id="recycleBox"><strong>Box recycle bin queue</strong><p class="meta">Box gateway blocks delete, so Box copies wait here with a manual trash checklist. Deleted Box files sit in the recycle bin for 30 days.</p><div id="recycleList">Unlock your vault to see its queue.</div></div>
+<div class="ask" style="margin-top:10px"><input id="newPinInput" inputmode="numeric" autocomplete="new-password" type="password" placeholder="Your new PIN, 4 to 8 digits"><button class="btn" id="changePinBtn">Change PIN to mine</button></div>
+<p class="meta">Unlocked private entries show Delete to free space. Demo quota 100 MB, your own vault 25 MB. Deleting also tries to move the Box copy to the Box recycle bin, which is Box trash: deleted files sit there for 30 days and can be restored in Box. If the connector blocks delete, the result names the Box file id and the manual Box step.</p></div>
+<div class="fix-fields"><strong>Check fields before sealing</strong><br><span class="meta">Fix fields, agent learns. Extraction confidence shows in the result. Fix person, amount or due date here, then seal with your fixes. Correction learns inside your vault for the same person or layout next time.</span>
+<div class="ask"><input id="fixPerson" placeholder="Person or company"><input id="fixAmount" placeholder="Amount, for example $1,200"><input id="fixDue" placeholder="Due date"></div>
+<div class="actions"><button class="btn alt" id="sealFixedBtn">Seal with my fixes</button><button class="btn alt" id="saveCorrectionBtn">Save correction to last entry</button></div></div>
 <div class="result" id="result" aria-live="polite">Sample loaded. Press File a document.</div>
 </div>
 </section>
 
-<section class="grid">
+<section class="grid reveal" id="history">
 <div>
-<h2>Vault history</h2>
+<h2>My vault history</h2>
 <p class="meta">Seeded sanitised history plus documents filed in this vault. Private Box files are not listed.</p>
+<div class="filters"><select id="filterFolder" aria-label="Filter folder"><option value="">All folders</option><option>Finance</option><option>Contracts</option><option>School</option><option>Family</option><option>Reports</option><option>Vault</option></select><select id="filterType" aria-label="Filter type"><option value="">All types</option><option>invoice</option><option>contract</option><option>certificate</option><option>receipt</option><option>memo</option><option>letter</option><option>document</option></select><select id="filterDue" aria-label="Filter due"><option value="">Any due date</option><option value="upcoming">Has due date</option><option value="none">No due date</option></select><button class="btn alt" id="exportCsvBtn">Export vault index CSV</button></div>
 <div class="timeline" id="timeline"></div>
 </div>
-<aside class="panel">
-<h2>Ask your history</h2><div class="folders"><span>Finance</span><span>Contracts</span><span>School</span><span>Family</span><span>Reports</span></div>
+<aside class="panel reveal" id="ask">
+<h2>Ask my history</h2><div class="folders"><span>My Finance</span><span>Contracts</span><span>School</span><span>Family</span><span>Reports</span></div>
 <p>Plain words. Try: where is March invoice</p>
-<div class="ask"><input id="query" value="where is March invoice"><button class="btn" id="askBtn">Ask</button></div>
+<div class="ask"><input id="query" value="where is March invoice"><button class="btn" id="askBtn">Ask</button><button class="btn alt" id="voiceBtn">Voice</button></div><p class="meta" id="voiceNote">Voice uses your browser speech tools when available. Text always works.</p>
 <div class="result" id="answer"></div>
+<div class="recap" id="summary"><h2>Vault summary</h2><p>Loading totals, upcoming due dates and obligations...</p></div>
 <h2 style="margin-top:28px">Who it helps</h2>
 <p class="meta">Freelancer with invoices. Founder with contracts. Student with certificates. Family with receipts and letters. Hunter with memos. One sealed timeline for sensitive paper.</p>
+<div class="recap" id="recap"><h2>Year in my vault</h2><p>Loading recap...</p></div>
+<h2 style="margin-top:28px">Why key isolation wins</h2>
+<div class="compare"><div class="bad"><strong>Simulated normal agent</strong><br>Key on machine.<br>Injected memo asks for token.<br><strong>Key can leak.</strong></div><div class="good"><strong>Report Vault live</strong><br>Key in Box connector.<br>Same memo quarantined, no Box write.<br><strong>Key never on Sprite.</strong></div></div>
+<button class="btn danger" id="compareBtn" style="width:100%;margin-top:12px">Run live comparison proof</button>
 </aside>
 </section>
-<footer>Live filing on a Fly Sprite through the Box connector. Download and print return the exact filed text. Public demo tradeoff: anyone with a document id link can download that demo document, so private vaults need sign in. The Box credential stays in the connector gateway and never enters the Sprite.</footer>
-</main>
+<section class="activity reveal" id="activity">
+<h2>Activity history</h2>
+<p class="meta">Every feature leaves a history trail: filing, OCR upload, duplicate, injection quarantine, download, print, ask, share, PIN, recovery, delete, correction, calendar, export, recycle bin and storage warnings. Private activity shows only inside its unlocked vault. Public demo activity is visible to everyone.</p>
+<div class="activity-tools"><select id="activityFilter" aria-label="Filter activity"><option value="all">All activity</option><option value="filing">Filing and OCR</option><option value="share">Share links</option><option value="security">PIN, vault and delete</option><option value="use">Download, print and ask</option><option value="storage">Storage and recycle bin</option></select><p class="meta" id="activityNote">Loading activity trail...</p></div>
+<div class="activity-list" id="activityList"></div>
+</section>
+<footer>Live filing on a Fly Sprite through the Box connector. Download returns exact uploaded bytes for files, exact filed text for pasted documents. Public demo tradeoff: anyone with a document id link can download that demo document, so private vaults need sign in. The Box credential stays in the connector gateway and never enters the Sprite.</footer>
+</main><nav class="mobile-bar" aria-label="Quick actions"><a href="#file">File</a><a href="#ask">Ask</a><a href="#history">History</a></nav>
 <script type="module">
-import {SEEDED,SAMPLES,dedup,injectionCheck,searchHistory,receiptText,askAnswer} from "./core.mjs";
-let history=[...SEEDED]; let live=false;
+import {SEEDED,SAMPLES,dedup,injectionCheck,searchHistory,receiptText,askAnswer,nextAction,yearRecap} from "./core.mjs";
+let history=[...SEEDED]; let live=false; let lastEntryId=null; let activityRows=[];
 const doc=document.querySelector("#doc"),result=document.querySelector("#result"),timeline=document.querySelector("#timeline");
 doc.value=SAMPLES.invoice;
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function actions(h){
  const dl=h.download||("/api/download?id="+h.id), pr=h.print||("/print?id="+h.id);
- return `<div class="entry-actions"><a class="small-btn" href="${esc(dl)}">Download original</a><a class="small-btn" target="_blank" rel="noopener" href="${esc(pr)}">Print view</a><button class="small-btn" data-receipt="${esc(h.id)}">Copy sealed receipt</button></div>`;
+ return `<div class="entry-actions"><a class="small-btn" href="${esc(dl)}">Download original</a><a class="small-btn" target="_blank" rel="noopener" href="${esc(pr)}">Print view</a><button class="small-btn" data-receipt="${esc(h.id)}">Copy sealed receipt</button>${h.ics?`<a class="small-btn" href="${esc(h.ics)}">Add reminder .ics</a>`:""}${h.private?`<button class="small-btn" data-delete="${esc(h.id)}">Delete to free space</button>`:""}<button class="small-btn" data-share="${esc(h.id)}">Share link</button></div>`;
 }
 function render(){
- timeline.innerHTML=history.map(h=>`<article class="entry"><span class="tag">Present tag: ${esc(h.folder)}</span> <span class="verdict ${String(h.verdict).includes("blocked")?"blocked":""}">${esc(h.verdict)}</span><h3>${esc(h.title)}</h3><p class="meta">Filed ${esc(h.filed)} · ${esc(h.type)}${h.amount?" · "+esc(h.amount):""}${h.date?" · "+esc(h.date):""}${h.reminder?`<br><span class="due">${esc(h.reminder)}</span>`:""}${h.boxFolder?"<br>Box: "+esc(h.boxFolder)+(h.boxFileId?" · file "+esc(h.boxFileId):""):""}<br>Key safe: yes</p>${actions(h)}</article>`).join("");
+ timeline.innerHTML=history.map(h=>`<article class="entry"><span class="tag">Present tag: ${esc(h.folder)}</span> <span class="verdict ${String(h.verdict).includes("blocked")?"blocked":""}">${esc(h.verdict)}</span><h3>${esc(h.title)}</h3><p class="meta">Filed ${esc(h.filed)} · ${esc(h.type)}${h.amount?" · "+esc(h.amount):""}${h.date?" · "+esc(h.date):""}${h.reminder?`<br><span class="due">${esc(h.reminder)}</span>`:""}${h.boxFolder?"<br>Box: "+esc(h.boxFolder)+(h.boxFileId?" · file "+esc(h.boxFileId):""):""}${h.ext?"<br>Exact original: "+esc(h.ext.toUpperCase())+" · "+esc(h.size||"")+" bytes":""}<br>Key safe: yes</p>${h.private?`<p class="meta"><strong>Private entry.</strong> PIN session active.</p>`:""}${h.tags&&h.tags.length?`<div class="tags">${h.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}<p class="meta">Size: ${esc(h.sizeKB??"")} KB${h.fieldConfidence?`<br>Field confidence: ${esc(Object.entries(h.fieldConfidence.fields).map(([k,v])=>k+" "+v.confidence).join(", "))}<br>${esc(h.fieldConfidence.retakeHint)}`:""}</p>${h.understanding?`<p class="meta">${esc(h.understanding.summary)}<br>Confidence: ${esc(h.understanding.confidence)}${h.understanding.obligations&&h.understanding.obligations.length?"<br>Obligations: "+esc(h.understanding.obligations.join("; ")):""}${h.understanding.lineItems&&h.understanding.lineItems.length?"<br>Line items: "+esc(h.understanding.lineItems.map(x=>x.item+" "+x.amount).join(", ")):""}</p>`:""}${h.shares&&h.shares.length?`<p class="meta">Shared links: ${esc(h.shares.map(x=>x.views+" views"+(x.password?", password":"")+", expires "+new Date(x.expiresAt).toISOString().slice(0,10)).join("; "))}</p>`:""}${h.nextAction?`<p class="meta"><strong>${esc(h.nextAction.title)}</strong></p>`:""}${actions(h)}</article>`).join("");
+ document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this private entry and free space? We will also try to move the Box copy to the Box recycle bin (trash, kept 30 days)."))return;const r=await fetch("/api/vault/delete",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:b.dataset.delete,confirm:true})});const d=await r.json();show(d.ok?`<strong>Deleted. Freed ${esc(d.freedBytes)} bytes.</strong><br>${esc(d.note)}`:"<strong>"+esc(d.error||"Delete failed.")+"</strong>");await loadHistory()});
+ document.querySelectorAll("[data-share]").forEach(b=>b.onclick=async()=>{
+  const password=prompt("Share password (optional). Leave empty for anyone-with-link. With a password, only sender and recipient who know it can open.","");
+  if(password===null)return;
+  const expiry=prompt("Link expiry in hours: 1, 24, 168 (7 days) or 720 (30 days)","168");
+  if(expiry===null)return;
+  const r=await fetch("/api/share/create",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:b.dataset.share,password:password||"",expiryHours:Number(expiry)||168})});
+  const d=await r.json();
+  if(!d.ok){show("<strong>"+esc(d.error||"Share failed.")+"</strong>");return}
+  const token=d.path.split("/").pop();
+  show(`<strong>Share link ready.</strong><br>${esc(d.note)}<br>Expires: ${esc(new Date(d.expiresAt).toISOString().slice(0,10))} · Views: 0<div class="receipt">${esc(d.url)}</div><div class="entry-actions"><button class="small-btn" id="copyShare">Copy share link</button><button class="small-btn" id="revokeShare">Revoke this link</button></div>`);
+  document.querySelector("#copyShare").onclick=async e=>{try{await navigator.clipboard.writeText(d.url);e.target.textContent="Link copied"}catch{e.target.textContent="Copy failed"}};
+  document.querySelector("#revokeShare").onclick=async e=>{if(!confirm("Revoke this share link? It will stop working at once."))return;const rr=await fetch("/api/share/revoke",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({shareId:d.shareId,token})});const dd=await rr.json();show(dd.ok?`<strong>Share link revoked.</strong><br>${esc(dd.note)} Views before revoke: ${esc(dd.views)}`:"<strong>"+esc(dd.error||"Revoke failed.")+"</strong>");await loadHistory()};
+  await loadHistory();
+ });
  document.querySelectorAll("[data-receipt]").forEach(b=>b.onclick=async()=>{const h=history.find(x=>String(x.id)===b.dataset.receipt);const text=(h&&h.receipt)||receiptText(h||{});try{await navigator.clipboard.writeText(text);b.textContent="Receipt copied"}catch{b.textContent="Copy failed"}});
 }
 function show(html){result.innerHTML=html}
+function sealFx(){document.body.classList.remove("sealing");void document.body.offsetWidth;document.body.classList.add("sealing");setTimeout(()=>document.body.classList.remove("sealing"),900)}
+function nextHtml(n){if(!n)return"";return `<div class="next-action"><strong>${esc(n.title)}</strong><p>${esc(n.body)}</p><p>${n.checklist.map(c=>"✓ "+esc(c)).join("<br>")}</p><button class="small-btn" id="copyNext">Copy agent draft</button></div>`}
+function wireNext(n){const b=document.querySelector("#copyNext");if(b&&n)b.onclick=async()=>{try{await navigator.clipboard.writeText(n.body);b.textContent="Draft copied"}catch{b.textContent="Copy failed"}}}
+const ACTIVITY_GROUPS={all:null,filing:["filed","upload","ocr","duplicate","injection_quarantined"],share:["share_created","share_viewed","share_download","share_print","share_password_failed","share_revoked","share_expired"],security:["pin_unlock","pin_change","vault_created","vault_locked","deleted","correction_learned","recovery_code_created","pin_recovery","recovery_failed"],use:["download","print","ask","calendar_ics","export_csv"],storage:["storage_quota_warning","recycle_added","recycle_done","deleted"]};
+function renderActivity(rows){
+ if(Array.isArray(rows))activityRows=rows;
+ const filter=document.querySelector("#activityFilter").value;
+ const allowed=ACTIVITY_GROUPS[filter];
+ const shown=activityRows.filter(x=>!allowed||allowed.includes(x.action)).slice(0,40);
+ document.querySelector("#activityNote").textContent=shown.length?shown.length+" activity entries shown, newest first. Private titles stay hidden when locked.":"No activity in this filter yet. File, ask, download or share a document and it will appear here.";
+ document.querySelector("#activityList").innerHTML=shown.map(x=>`<article class="activity-item"><strong>${esc(x.label||x.action)}</strong><span class="activity-scope">${esc(x.scope||(x.private?"private":"public"))}</span><br><strong>${esc(x.title||"Vault activity")}</strong>${x.detail?`<br>${esc(x.detail)}`:""}<br><span class="activity-time">${esc(new Date(x.at).toLocaleString())}</span></article>`).join("");
+}
+async function refreshActivity(){try{const r=await fetch("/api/activity");const d=await r.json();if(d.ok)renderActivity(d.activity)}catch{}}
+function renderRecap(r){r=r||yearRecap(history);document.querySelector("#recap").innerHTML=`<h2>Year in my vault</h2><p><strong>${esc(r.sealed)}</strong> documents sealed · <strong>${esc(r.duplicatesSaved)}</strong> duplicates caught · <strong>${esc(r.blocked)}</strong> injection blocked</p><p>My folders: ${esc(Object.entries(r.folders).map(([k,v])=>k+" "+v).join(", "))}</p>${r.dueAhead.length?`<p>My reminders ahead:<br>${r.dueAhead.map(x=>esc(x)).join("<br>")}</p>`:""}<button class="small-btn" id="copyRecap">Copy year recap</button>`;
+ const b=document.querySelector("#copyRecap");if(b)b.onclick=async()=>{try{await navigator.clipboard.writeText(r.share);b.textContent="Recap copied"}catch{b.textContent="Copy failed"}}}
+function renderStorage(st){if(!st)return;document.querySelector("#storageBar").style.width=Math.max(1,st.percent)+"%";document.querySelector("#storageText").textContent=`${st.usedMB} MB of ${st.quotaMB} MB demo quota (${st.percent}%) · ${st.entries} entries · ${st.boxFiles} Box files${st.warning?" · "+st.warning:""}`}
+function renderSummary(v){if(!v)return;document.querySelector("#summary").innerHTML=`<h2>Vault summary</h2><p><strong>${esc(v.documents)}</strong> documents · tracked amount <strong>$${esc(Number(v.totalAmount||0).toLocaleString())}</strong></p><p>Totals by folder: ${esc(Object.entries(v.totalsByFolder||{}).map(([k,x])=>k+" $"+Number(x).toLocaleString()).join(", ")||"none yet")}</p>${v.upcoming&&v.upcoming.length?`<p>Upcoming due:<br>${v.upcoming.map(u=>esc(u.dueDate+" · "+u.title+(u.amount?" · "+u.amount:""))).join("<br>")}</p>`:""}${v.obligations&&v.obligations.length?`<p>Obligations:<br>${v.obligations.slice(0,5).map(o=>esc(o.obligation+" · "+o.title)).join("<br>")}</p>`:""}`}
+function renderRecycle(q){
+ const box=document.querySelector("#recycleList"); if(!box)return;
+ if(!q||!q.length){box.innerHTML="Queue clear. No Box copies waiting for manual trash.";return}
+ box.innerHTML=q.map(x=>`<div><strong>${esc(x.title||"Document")}</strong> · Box file ${esc(x.boxFileId)}${x.boxFolder?" · "+esc(x.boxFolder):""}<ol>${(x.checklist||[]).map(c=>`<li>${esc(c)}</li>`).join("")}</ol><button class="small-btn" data-recycle-done="${esc(x.id)}">I trashed it in Box, mark done</button></div>`).join("<hr>");
+ box.querySelectorAll("[data-recycle-done]").forEach(b=>b.onclick=async()=>{if(!confirm("Confirm you deleted the Box copy in Box web, so it sits in the recycle bin?"))return;const r=await fetch("/api/recycle/done",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:b.dataset.recycleDone,confirm:true})});const d=await r.json();show(d.ok?"<strong>Recycle queue marked done.</strong><br>"+esc(d.note):"<strong>"+esc(d.error||"Failed.")+"</strong>");await loadHistory()});
+}
+async function pinStatus(){try{const r=await fetch("/api/vault/status");const d=await r.json();document.querySelector("#pinStatus").textContent=d.unlocked?"Your vault is unlocked for this session. Only your private entries are visible.":"Public demo open. Private entries stay hidden until their vault unlocks.";document.querySelector("#currentVault").textContent=d.currentVault?("Unlocked: "+d.currentVault.name+(d.currentVault.demo?" (demo)":"")+" · "+d.currentVault.quotaMB+" MB quota"):"No vault unlocked. Public demo open.";document.querySelector("#pinBtn").textContent="Unlock private";if(d.unlocked){const rr=await fetch("/api/recycle");const dd=await rr.json();renderRecycle(dd.queue?dd.queue.filter(x=>!x.done):[])}else renderRecycle(null)}catch{}}
 async function loadHistory(){
  try{const r=await fetch("/api/history"); if(!r.ok) throw 0; const d=await r.json(); history=d.history; live=true;
- document.querySelector(".mode").textContent="Live on Sprite. Box connector sealed."; render(); ask();
- }catch{live=false; document.querySelector(".mode").textContent="Demo mode locally. Box connector on Sprite."; render(); ask();}
+ document.querySelector(".mode").textContent="Live · Box sealed"; render(); renderRecap(d.recap); renderSummary(d.summary); renderStorage(d.storage); renderRecycle(d.recycleQueue); renderActivity(d.activity); pinStatus(); ask(false,false);
+ }catch{live=false; document.querySelector(".mode").textContent="Demo mode locally. Box connector on Sprite."; render(); renderRecap(); ask(false,false);}
 }
-async function analyse(fileIt){
+function fixCorrections(){const c={};const person=document.querySelector("#fixPerson").value.trim(),amount=document.querySelector("#fixAmount").value.trim(),due=document.querySelector("#fixDue").value.trim();if(person)c.person=person;if(amount)c.amount=amount;if(due)c.due=due;return c}
+function fillFix(m){if(!m)return;document.querySelector("#fixPerson").value=m.person||"";document.querySelector("#fixAmount").value=m.amount||"";document.querySelector("#fixDue").value=m.due||""}
+async function analyse(fileIt,useFixes){
  const text=doc.value.trim(); if(!text){show("Paste a document first.");return}
  show("Agent working...");
  if(live){
   try{
-   const r=await fetch("/api/file",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text,checkOnly:!fileIt})});
+   const r=await fetch("/api/file",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text,checkOnly:!fileIt,private:document.querySelector("#privateToggle").checked,corrections:useFixes?fixCorrections():undefined})});
    const d=await r.json();
    if(!d.ok){show("<strong>"+esc(d.error||"Vault error.")+"</strong>");return}
-   if(d.history){history=d.history;render()}
-   const m=d.meta;
+   if(d.history){history=d.history;render();renderRecap(d.recap);renderSummary(d.summary);renderStorage(d.storage);renderActivity(d.activity)} sealFx();
+   const m=d.meta; fillFix(d.editable||m); if(d.entry)lastEntryId=d.entry.id;
    let head=d.quarantined?"Injection blocked and quarantined. No Box write.":d.verdict==="exact duplicate"?"Exact duplicate caught. No second Box write.":fileIt?(d.box&&d.box.ok?"Filed live in Box.":"Filing attempted, Box said no."):"Duplicate check complete.";
    document.querySelector("#globe").innerHTML=d.injection.blocked?"Injection blocked<br>Key safe":"Vault sealed<br>Key safe";
-   show(`<strong>${esc(head)}</strong><br>Type: ${esc(m.type)} · Folder: ${esc(m.folder)}${m.amount?" · Amount: "+esc(m.amount):""}${m.date?" · Date: "+esc(m.date):""}${m.person?" · Person: "+esc(m.person):""}${m.reminder?`<br><span class="due">${esc(m.reminder)}</span>`:""}<br>Verdict: <strong>${esc(d.verdict)}</strong>${d.match?" · Match: "+esc(d.match.title):""}<br>Change: ${esc(d.change)}<br>${esc(d.injection.message)}${d.box?"<br>Box: "+esc(d.box.folder||d.box.reason||d.box.note||"")+(d.box.fileId?" · file "+esc(d.box.fileId):"")+(d.box.sharedLink?` · <a target="_blank" rel="noopener" href="${esc(d.box.sharedLink)}">Box shared link</a>`:"")+(d.box.shareNote?"<br>"+esc(d.box.shareNote):""):""}${d.entry?actions(d.entry):""}${d.receipt?`<div class="receipt">${esc(d.receipt)}</div>`:""}`);
+   show(`<strong>${esc(head)}</strong><br>Type: ${esc(m.type)} · Folder: ${esc(m.folder)}${m.amount?" · Amount: "+esc(m.amount):""}${m.date?" · Date: "+esc(m.date):""}${m.person?" · Person: "+esc(m.person):""}${m.reminder?`<br><span class="due">${esc(m.reminder)}</span>`:""}<br>Verdict: <strong>${esc(d.verdict)}</strong>${d.match?" · Match: "+esc(d.match.title):""}<br>Change: ${esc(d.change)}<br>${esc(d.injection.message)}${d.box?"<br>Box: "+esc(d.box.folder||d.box.reason||d.box.note||"")+(d.box.fileId?" · file "+esc(d.box.fileId):"")+(d.box.sharedLink?` · <a target="_blank" rel="noopener" href="${esc(d.box.sharedLink)}">Box shared link</a>`:"")+(d.box.shareNote?"<br>"+esc(d.box.shareNote):""):""}${d.entry?actions(d.entry):""}${d.receipt?`<div class="receipt">${esc(d.receipt)}</div>`:""}${d.understanding?`<div class="next-action"><strong>Agent summary (${esc(d.understanding.confidence)} confidence)</strong><p>${esc(d.understanding.summary)}</p>${d.understanding.obligations.length?`<p>Obligations: ${esc(d.understanding.obligations.join("; "))}</p>`:""}${d.understanding.lineItems.length?`<p>Line items: ${esc(d.understanding.lineItems.map(x=>x.item+" "+x.amount).join(", "))}</p>`:""}${Object.keys(d.understanding.clauses).length?`<p>Clauses: ${esc(Object.entries(d.understanding.clauses).map(([k,v])=>k+": "+v).join(" | "))}</p>`:""}</div>`:""}${d.diff?`<div class="diff"><strong>Version diff vs ${esc(d.diff.matchTitle)}</strong><br>${esc(d.diff.summary)}</div>`:""}${d.tags?`<div class="tags">${d.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}${d.fieldConfidence?`<p class="meta">Field confidence: ${esc(Object.entries(d.fieldConfidence.fields).map(([k,v])=>k+" "+v.confidence).join(", "))}<br>${esc(d.fieldConfidence.retakeHint)}</p>`:""}${nextHtml(d.nextAction)}`); wireNext(d.nextAction);
    return;
   }catch{show("<strong>Live vault unreachable. Try again.</strong>");return}
  }
@@ -139,13 +353,47 @@ document.querySelector("#fileBtn").onclick=()=>analyse(true);
 document.querySelector("#checkBtn").onclick=()=>analyse(false);
 document.querySelector("#stealBtn").onclick=()=>{doc.value=SAMPLES.injection;analyse(true)};
 document.querySelectorAll("[data-sample]").forEach(b=>b.onclick=()=>{doc.value=SAMPLES[b.dataset.sample];show("Sample loaded. Press a button.")});
-async function ask(){
+async function ask(spoken,record=true){
  const q=document.querySelector("#query").value;
- if(live){try{const r=await fetch("/api/search?q="+encodeURIComponent(q));const d=await r.json();
-  document.querySelector("#answer").innerHTML=`<strong>${esc(d.answer||"")}</strong>`+(d.results.length?d.results.map(h=>`<hr><strong>${esc(h.title)}</strong><br>${esc(h.folder)} · filed ${esc(h.filed)} · ${esc(h.verdict)}${h.reminder?`<br><span class="due">${esc(h.reminder)}</span>`:""}${actions(h)}`).join(""):"");return}catch{}}
+ if(live){try{const qs=new URLSearchParams({q,record:record?"1":"0",folder:document.querySelector("#filterFolder").value,type:document.querySelector("#filterType").value,due:document.querySelector("#filterDue").value});const r=await fetch("/api/search?"+qs);const d=await r.json();
+  renderActivity(d.activity);document.querySelector("#answer").innerHTML=`<strong>${esc(d.answer||"")}</strong>`; if(spoken&&window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(d.answer||""))}+(d.results.length?d.results.map(h=>`<hr><strong>${esc(h.title)}</strong><br>${esc(h.folder)} · filed ${esc(h.filed)} · ${esc(h.verdict)}${h.reminder?`<br><span class="due">${esc(h.reminder)}</span>`:""}${actions(h)}`).join(""):"");return}catch{}}
  const r=searchHistory(q,history);
  document.querySelector("#answer").innerHTML=`<strong>${esc(askAnswer(q,r))}</strong>`+(r.length?r.map(h=>`<hr><strong>${esc(h.title)}</strong><br>${esc(h.folder)} · filed ${esc(h.filed)} · ${esc(h.verdict)}${actions(h)}`).join(""):"");
 }
-document.querySelector("#askBtn").onclick=ask;
+document.querySelector("#askBtn").onclick=()=>ask(false);
+document.querySelector("#compareBtn").onclick=()=>{doc.value=SAMPLES.injection;document.querySelector(".envelope").scrollIntoView({behavior:"smooth"});analyse(true)};
+document.querySelector("#uploadBtn").onclick=async()=>{
+ const f=document.querySelector("#fileInput").files[0]; if(!f){show("Choose a PDF, PNG, JPG or TXT original first.");return}
+ if(f.size>5*1024*1024){show("<strong>File too large. Originals up to 5 MB in this demo.</strong>");return}
+ show("Agent sealing exact original...");
+ try{const r=await fetch("/api/upload",{method:"POST",headers:{"x-filename":encodeURIComponent(f.name),"x-private":document.querySelector("#privateToggle").checked?"1":"0","x-correct-person":encodeURIComponent(document.querySelector("#fixPerson").value.trim()),"x-correct-amount":encodeURIComponent(document.querySelector("#fixAmount").value.trim()),"x-correct-due":encodeURIComponent(document.querySelector("#fixDue").value.trim()),"content-type":f.type||"application/octet-stream"},body:f});
+ const d=await r.json(); if(!d.ok){show("<strong>"+esc(d.error||"Upload rejected.")+"</strong>");return}
+ if(d.history){history=d.history;render();renderRecap(d.recap);renderSummary(d.summary);renderStorage(d.storage);renderActivity(d.activity)} sealFx();
+ const m=d.meta;fillFix(d.editable||m);if(d.entry)lastEntryId=d.entry.id;let head=d.quarantined?"Injection upload quarantined. No Box write.":d.verdict==="exact duplicate"?"Exact original duplicate caught. No second Box write.":d.box&&d.box.ok?"Exact original sealed live in Box.":"Original stored on Sprite, Box said no.";
+ document.querySelector("#globe").innerHTML=d.injection.blocked?"Injection blocked<br>Key safe":"Vault sealed<br>Key safe";
+ show(`<strong>${esc(head)}</strong><br>${esc(m.title)} · ${esc(m.ext.toUpperCase())} · ${esc(m.size)} bytes<br>Type: ${esc(m.type)} · Folder: ${esc(m.folder)}${m.amount?" · Amount: "+esc(m.amount):""}${m.reminder?`<br><span class="due">${esc(m.reminder)}</span>`:""}<br>${esc(m.extractNote)}${m.ocrQuality!=null?`<br>OCR quality: ${esc(m.ocrQuality)}/100${m.ocrMethod?" via "+esc(m.ocrMethod):""}`:""}<br>Verdict: <strong>${esc(d.verdict)}</strong><br>${esc(d.injection.message)}${d.box?"<br>Box: "+esc(d.box.folder||d.box.reason||d.box.note||"")+(d.box.fileId?" · file "+esc(d.box.fileId):""):""}${d.entry?actions(d.entry):""}${d.receipt?`<div class="receipt">${esc(d.receipt)}</div>`:""}${d.understanding?`<div class="next-action"><strong>Agent summary (${esc(d.understanding.confidence)} confidence)</strong><p>${esc(d.understanding.summary)}</p>${d.understanding.obligations.length?`<p>Obligations: ${esc(d.understanding.obligations.join("; "))}</p>`:""}${d.understanding.lineItems.length?`<p>Line items: ${esc(d.understanding.lineItems.map(x=>x.item+" "+x.amount).join(", "))}</p>`:""}${Object.keys(d.understanding.clauses).length?`<p>Clauses: ${esc(Object.entries(d.understanding.clauses).map(([k,v])=>k+": "+v).join(" | "))}</p>`:""}</div>`:""}${d.diff?`<div class="diff"><strong>Version diff vs ${esc(d.diff.matchTitle)}</strong><br>${esc(d.diff.summary)}</div>`:""}${d.tags?`<div class="tags">${d.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}${d.fieldConfidence?`<p class="meta">Field confidence: ${esc(Object.entries(d.fieldConfidence.fields).map(([k,v])=>k+" "+v.confidence).join(", "))}<br>${esc(d.fieldConfidence.retakeHint)}</p>`:""}${nextHtml(d.nextAction)}`);wireNext(d.nextAction);
+ }catch{show("<strong>Live vault unreachable. Try again.</strong>")}};
+document.querySelector("#voiceBtn").onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){document.querySelector("#voiceNote").textContent="Voice recognition not available in this browser. Type your question, answer can still be spoken.";ask(true);return}
+ const rec=new SR();rec.lang="en-NG";rec.interimResults=false;
+ rec.onresult=e=>{document.querySelector("#query").value=e.results[0][0].transcript;ask(true)};
+ rec.onerror=()=>{document.querySelector("#voiceNote").textContent="Voice did not catch that. Type your question instead."};
+ rec.start();document.querySelector("#voiceNote").textContent="Listening... ask where a document is."};
+document.querySelector("#pinBtn").onclick=async()=>{const pin=document.querySelector("#pinInput").value.trim();const name=document.querySelector("#unlockNameInput").value.trim();const r=await fetch("/api/vault/unlock",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({pin,name})});const d=await r.json();document.querySelector("#pinInput").value="";show(d.ok?"<strong>"+esc(d.vault.name)+" unlocked.</strong> Only this vault private entries are visible.":"<strong>"+esc(d.error||"PIN failed.")+"</strong>");await loadHistory()};
+function showRecoveryCode(code,title){if(!code)return;document.querySelector("#recoveryCodeBox").innerHTML=`<div class="recovery"><h3>${esc(title||"Save your recovery code now")}</h3><p class="meta">Shown once. Stored hashed on the Sprite. Anyone with vault name plus this code can reset the PIN, so keep it private like a key.</p><div class="recovery-code">${esc(code)}</div><button class="btn" id="copyRecovery" style="width:100%">Copy recovery code</button></div>`;document.querySelector("#copyRecovery").onclick=async e=>{try{await navigator.clipboard.writeText(code);e.target.textContent="Recovery code copied"}catch{e.target.textContent="Copy failed, write it down"}};document.querySelector("#recoveryCodeBox").scrollIntoView({behavior:"smooth",block:"center"})}
+document.querySelector("#createVaultBtn").onclick=async()=>{const name=document.querySelector("#vaultNameInput").value.trim();const email=document.querySelector("#vaultEmailInput").value.trim();const pin=document.querySelector("#vaultPinInput").value.trim();const r=await fetch("/api/vault/create",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,email,pin})});const d=await r.json();document.querySelector("#vaultPinInput").value="";if(d.ok)showRecoveryCode(d.recoveryCode,"Save your recovery code now");show(d.ok?"<strong>"+esc(d.vault.name)+" created and unlocked.</strong><br>"+esc(d.note)+(d.emailStored?"<br>Email stored: "+esc(d.emailMasked):"<br>No email stored.")+" Tick File next document as private to seal inside it.":"<strong>"+esc(d.error||"Create vault failed.")+"</strong>");await loadHistory()};
+document.querySelector("#recoverBtn").onclick=async()=>{const name=document.querySelector("#recoverNameInput").value.trim();const recoveryCode=document.querySelector("#recoverCodeInput").value.trim();const newPin=document.querySelector("#recoverPinInput").value.trim();const r=await fetch("/api/vault/recover",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,recoveryCode,newPin})});const d=await r.json();document.querySelector("#recoverCodeInput").value="";document.querySelector("#recoverPinInput").value="";if(d.ok)showRecoveryCode(d.recoveryCode,"PIN reset. Save new recovery code");show(d.ok?"<strong>"+esc(d.vault.name)+" recovered and unlocked.</strong><br>"+esc(d.note):"<strong>"+esc(d.error||"Recovery failed.")+"</strong>");await loadHistory()};
+document.querySelector("#newRecoveryBtn").onclick=async()=>{if(!confirm("Create a new recovery code? Old code stops working at once."))return;const r=await fetch("/api/vault/recovery-code",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({confirm:true})});const d=await r.json();if(d.ok)showRecoveryCode(d.recoveryCode,"Save your new recovery code");show(d.ok?"<strong>New recovery code created.</strong><br>"+esc(d.note):"<strong>"+esc(d.error||"Unlock your own vault first.")+"</strong>");await loadHistory()};
+document.querySelector("#sealFixedBtn").onclick=()=>analyse(true,true);
+document.querySelector("#saveCorrectionBtn").onclick=async()=>{if(!lastEntryId){show("<strong>File or check a document first, then save correction to its entry.</strong>");return}const r=await fetch("/api/correct",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:lastEntryId,corrections:fixCorrections()})});const d=await r.json();show(d.ok?"<strong>Correction saved.</strong><br>"+esc(d.note):"<strong>"+esc(d.error||"Correction failed. Unlock your vault first.")+"</strong>");await loadHistory()};
+document.querySelector("#logoutBtn").onclick=async()=>{await fetch("/api/vault/logout",{method:"POST",headers:{"content-type":"application/json"},body:"{}"});show("<strong>Private vault locked.</strong> Public demo still open.");await loadHistory()};
+document.querySelector("#demoPinBtn").onclick=async()=>{const r=await fetch("/api/vault/unlock",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({pin:"2026"})});const d=await r.json();show(d.ok?"<strong>Demo vault unlocked.</strong> Change PIN below to make it yours.":"<strong>"+esc(d.error||"Demo PIN no longer works. Owner changed it.")+"</strong>");await loadHistory()};
+document.querySelector("#changePinBtn").onclick=async()=>{const newPin=document.querySelector("#newPinInput").value.trim();const r=await fetch("/api/vault/change-pin",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({newPin})});const d=await r.json();document.querySelector("#newPinInput").value="";show(d.ok?"<strong>Your vault PIN changed.</strong> Old PIN no longer opens it.":"<strong>"+esc(d.error||"Change PIN failed.")+"</strong>");await loadHistory()};
+document.querySelector("#exportCsvBtn").onclick=()=>{window.location.href="/api/export.csv"};
+["filterFolder","filterType","filterDue"].forEach(id=>document.querySelector("#"+id).onchange=()=>ask(false));
+document.querySelector("#activityFilter").onchange=()=>renderActivity();
+const io=("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -40px 0px'}):null;
+document.querySelectorAll(".reveal").forEach(el=>io?io.observe(el):el.classList.add("in"));
 loadHistory();
 </script></body></html>
